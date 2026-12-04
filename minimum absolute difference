@@ -1,0 +1,31 @@
+
+class Solution {
+public:
+    int prev = -1;
+    int minDiff = INT_MAX;
+
+    void inorder(TreeNode* root) {
+        if (root == NULL) {
+            return;
+        }
+
+        // 1. Visit left subtree
+        inorder(root->left);
+
+        // 2. Compare current node with previous node
+        if (prev != -1) {
+            minDiff = min(minDiff, root->val - prev);
+        }
+
+        // Update previous node
+        prev = root->val;
+
+        // 3. Visit right subtree
+        inorder(root->right);
+    }
+
+    int getMinimumDifference(TreeNode* root) {
+        inorder(root);
+        return minDiff;
+    }
+};
