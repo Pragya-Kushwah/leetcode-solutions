@@ -1,0 +1,57 @@
+class Solution {
+public:
+    vector<vector<int>> floodFill(vector<vector<int>>& image, int sr, int sc, int color) {
+
+        int n = image.size();
+        int m = image[0].size();
+
+        int originalColor = image[sr][sc];
+
+        if (originalColor == color) {
+            return image;
+        }
+
+        queue<pair<int,int>> q;
+
+        q.push({sr, sc});
+        image[sr][sc] = color;
+
+        while (!q.empty()) {
+
+            int x = q.front().first;
+            int y = q.front().second;
+            q.pop();
+
+            int up = x - 1;
+            int down = x + 1;
+            int left = y - 1;
+            int right = y + 1;
+
+            // Up
+            if (up >= 0 && image[up][y] == originalColor) {
+                image[up][y] = color;
+                q.push({up, y});
+            }
+
+            // Down
+            if (down < n && image[down][y] == originalColor) {
+                image[down][y] = color;
+                q.push({down, y});
+            }
+
+            // Left
+            if (left >= 0 && image[x][left] == originalColor) {
+                image[x][left] = color;
+                q.push({x, left});
+            }
+
+            // Right
+            if (right < m && image[x][right] == originalColor) {
+                image[x][right] = color;
+                q.push({x, right});
+            }
+        }
+
+        return image;
+    }
+};
